@@ -1,0 +1,21 @@
+# units: m, rad, s. world Z-up
+rates: {physics_hz: 600, control_hz: 120, record_fps: 30}
+camera: {width: 320, height: 240}      # dataset frames
+display: {width: 640, height: 480}     # teleop window, front view
+arms:                  # world frame; arm faces +y (yaw 90 deg), base on table top (z=0.8)
+  left:  {base_pos: [-0.25, -0.35, 0.8], yaw_deg: 90, home_q: [0, 1.57, -1.3485, 0, 0, 0]}
+  right: {base_pos: [0.25, -0.35, 0.8],  yaw_deg: 90, home_q: [0, 1.57, -1.3485, 0, 0, 0]}
+ready_q: [0, 1.3119, -0.798, 0, 0.6199, 0]   # over the table, gripper pitched 60 deg down; solved with ArmIK for ee=(0.30,0,0.14) in base frame
+ee_offset: [0, 0, 0.12]  # ee site in link6 frame (fingertip centre)
+webcam: {index: 0, width: 640, height: 480, hfov_deg: 65, smooth_s: 0.08}
+mapping:
+  scale: 1.0
+  rotation: yaw        # off | yaw | full
+  watchdog_s: 0.2
+  homing_s: 2.0
+  gripper: {open_m: 0.035, rate: 4.0, kp: 200.0}   # finger travel [m]; rate [fraction/s]; actuator gain [N/m]
+ik: {iters: 10, pos_tol: 0.005, rot_tol_deg: 3.0, conv_pos_tol: 0.0005, conv_rot_tol_deg: 0.3, orientation_cost: 0.5, posture_cost: 0.0001, damping: 0.001, limit_margin: 0.02, max_joint_speed: 2.0}
+workspace:             # per-arm box in arm base frame [m], [min, max]; corners reachable at the ready orientation
+  x: [0.20, 0.45]
+  y: [-0.25, 0.25]
+  z: [0.02, 0.14]
